@@ -23,13 +23,6 @@
                 margin: 0 !important;
             }
             .no-print { display: none !important; }
-            /* 強制雙欄格線，不依賴 md: 斷點（列印 DPI 換算可能低於 768px）*/
-            .md\:grid-cols-12 {
-                display: grid !important;
-                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-            }
-            .md\:col-span-4 { grid-column: span 4 / span 4 !important; }
-            .md\:col-span-8 { grid-column: span 8 / span 8 !important; }
             /* 列印縮放改由 body zoom 處理（body 層級 zoom 能正確保留 PDF 連結） */
             .page-container { zoom: unset !important; }
             .page-container {
@@ -70,7 +63,7 @@
         </button>
     </div>
 
-    <div class="page-container w-full max-w-[210mm] bg-[#FDFCF8] shadow-2xl relative p-6 md:p-[12mm_15mm] mx-auto box-border overflow-hidden">
+    <div class="page-container w-[210mm] shrink-0 bg-[#FDFCF8] shadow-2xl relative p-[12mm_15mm] mx-auto box-border overflow-hidden">
 
         <!-- 中文版 -->
         <div id="resume-zh" style="display: block;">
@@ -105,8 +98,8 @@
                 </div>
             </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-7">
-                <div class="md:col-span-4 space-y-6">
+            <div class="grid grid-cols-12 gap-7">
+                <div class="col-span-4 space-y-6">
                     <section>
                         <h2 class="font-serif-mag text-[15px] font-bold uppercase tracking-widest border-mag-thick py-1 mb-3 text-slate-900">個人簡介</h2>
                         <p class="text-[11.5px] leading-relaxed text-slate-700 text-justify">
@@ -185,7 +178,7 @@
                     </section>
                 </div>
 
-                <div class="md:col-span-8">
+                <div class="col-span-8">
                     <section>
                         <h2 class="font-serif-mag text-[15px] font-bold uppercase tracking-widest border-mag-thick py-1 mb-4 text-slate-900">工作經歷</h2>
                         <div class="space-y-4">
@@ -406,8 +399,8 @@
                 </div>
             </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-7">
-                <div class="md:col-span-4 space-y-6">
+            <div class="grid grid-cols-12 gap-7">
+                <div class="col-span-4 space-y-6">
                     <section>
                         <h2 class="font-serif-mag text-[15px] font-bold uppercase tracking-widest border-mag-thick py-1 mb-3 text-slate-900">Professional Summary</h2>
                         <p class="text-[11.5px] leading-relaxed text-slate-700 text-justify">
@@ -486,7 +479,7 @@
                     </section>
                 </div>
 
-                <div class="md:col-span-8">
+                <div class="col-span-8">
                     <section>
                         <h2 class="font-serif-mag text-[15px] font-bold uppercase tracking-widest border-mag-thick py-1 mb-4 text-slate-900">Work Experience</h2>
                         <div class="space-y-4">
@@ -669,6 +662,8 @@
     <script>
         // A4 高度（像素，96 DPI）：297mm / 25.4 * 96 ≈ 1122.5px
         const A4_H_PX = 297 / 25.4 * 96;
+        // A4 寬度（像素，96 DPI）：210mm ≈ 793.7px
+        const A4_W_PX = 210 / 25.4 * 96;
 
         function scaleToFit() {
             const container = document.querySelector('.page-container');
@@ -693,8 +688,9 @@
 
             const scale = Math.min(1, A4_H_PX / Math.max(zhH, enH));
 
-            // 螢幕預覽：zoom 套在容器上
-            if (scale < 1) container.style.zoom = scale.toFixed(6);
+            // 螢幕預覽：zoom 套在容器上；窄螢幕（手機）再依寬度縮小，維持雙欄 A4 版面
+            const screenScale = Math.min(scale, document.documentElement.clientWidth / A4_W_PX);
+            if (screenScale < 1) container.style.zoom = screenScale.toFixed(6);
 
             // 瀏覽器列印：改用 body zoom，讓 Chrome 正確計算 PDF 連結座標
             document.getElementById('print-scale-style').textContent = scale < 1
@@ -719,6 +715,7 @@
 
         // 等字型載入完畢再量（字型影響行高）
         document.fonts.ready.then(scaleToFit);
+        window.addEventListener('resize', scaleToFit);
     </script>
 </body>
 </html>
