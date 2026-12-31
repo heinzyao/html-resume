@@ -82,18 +82,27 @@ experience:
     period_en: "Oct 2026 – Present"
     bullets_zh:
       - title: "客戶經營成效分析："
-        desc: "協助追蹤與分析私人銀行客戶經營成效。"
+        desc: >
+          運用 SQL 與 Python 整理私人銀行客戶資料，協助追蹤與分析客戶經營成效，提供業務單位經營參考。
       - title: "行銷活動成效追蹤："
-        desc: "追蹤並分析行銷活動成效。"
-      - title: "分析工具："
-        desc: "SQL、Power BI、Python。"
+        desc: >
+          追蹤並分析私人銀行行銷活動成效，以 Python 進行資料處理與成效評估。
+      - title: "成效報表建置："
+        desc: >
+          以 Power BI 呈現客戶經營與行銷活動成效，供業務與管理單位掌握經營狀況。
     bullets_en:
-      - title: "Client Performance Analysis: "
-        desc: "Support the tracking and analysis of private banking client management performance."
-      - title: "Campaign Tracking: "
-        desc: "Track and analyze the performance of marketing campaigns."
-      - title: "Tools: "
-        desc: "SQL, Power BI, Python."
+      - title: "Client Performance Analytics: "
+        desc: >
+          Use SQL and Python to consolidate private banking client data and support the
+          tracking and analysis of client management performance for the business units.
+      - title: "Campaign Performance Tracking: "
+        desc: >
+          Track and analyze the effectiveness of private banking marketing campaigns, using
+          Python for data processing and performance evaluation.
+      - title: "Performance Reporting: "
+        desc: >
+          Present client management and campaign results in Power BI reports for business and
+          management teams.
 
   - title_zh: "商業分析師"
     title_en: "Business Analyst"
