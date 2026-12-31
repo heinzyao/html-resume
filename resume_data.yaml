@@ -86,7 +86,7 @@ experience:
           運用 SQL 與 Python 整理私人銀行客戶資料，協助追蹤與分析客戶經營及行銷活動成效，提供業務單位經營參考。
       - title: "轉介客戶分析："
         desc: >
-          針對私人銀行轉介客戶進行分析，並製作分析簡報供部門參考。
+          依通路、法金等轉介來源與非轉介客戶分群，比較實動率、手續費收入、ROA 與產品資產結構，歸納各客群的經營樣貌，製作分析簡報供部門經營參考。
       - title: "客戶戰報平台維護："
         desc: >
           協助維護以 Power BI 建置的私人銀行客戶戰報平台，供業務單位掌握客戶經營狀況。
@@ -98,8 +98,10 @@ experience:
           the business units.
       - title: "Referral Client Analysis: "
         desc: >
-          Analyze private banking referral clients and prepare analysis presentations for the
-          department.
+          Segment private banking clients by referral source (channel and corporate banking
+          referrals vs. non-referral) and compare activation rate, fee income, ROA, and product
+          and asset mix to profile each segment; prepare analysis presentations to inform client
+          management.
       - title: "Client Dashboard Maintenance: "
         desc: >
           Help maintain the Power BI client performance dashboard platform for private banking,
